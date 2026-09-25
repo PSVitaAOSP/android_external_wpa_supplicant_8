@@ -1681,8 +1681,6 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := libwpa_hidl
 LOCAL_VENDOR_MODULE := true
 LOCAL_CPPFLAGS := $(L_CPPFLAGS)
-# clang 16+: int network ids returned in braced uint32_t results
-LOCAL_CPPFLAGS += -Wno-c++11-narrowing-const-reference
 LOCAL_CFLAGS := $(L_CFLAGS)
 LOCAL_C_INCLUDES := $(INCLUDES)
 HIDL_INTERFACE_VERSION = 1.0
