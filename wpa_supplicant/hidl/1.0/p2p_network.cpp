@@ -120,7 +120,7 @@ Return<void> P2pNetwork::getClientList(getClientList_cb _hidl_cb)
 
 std::pair<SupplicantStatus, uint32_t> P2pNetwork::getIdInternal()
 {
-	return {{SupplicantStatusCode::SUCCESS, ""}, network_id_};
+	return {{SupplicantStatusCode::SUCCESS, ""}, static_cast<uint32_t>(network_id_)};
 }
 
 std::pair<SupplicantStatus, std::string> P2pNetwork::getInterfaceNameInternal()
