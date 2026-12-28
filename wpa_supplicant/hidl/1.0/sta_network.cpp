@@ -647,7 +647,7 @@ Return<void> StaNetwork::sendNetworkEapIdentityResponse(
 
 std::pair<SupplicantStatus, uint32_t> StaNetwork::getIdInternal()
 {
-	return {{SupplicantStatusCode::SUCCESS, ""}, network_id_};
+	return {{SupplicantStatusCode::SUCCESS, ""}, static_cast<uint32_t>(network_id_)};
 }
 
 std::pair<SupplicantStatus, std::string> StaNetwork::getInterfaceNameInternal()
@@ -1229,7 +1229,7 @@ std::pair<SupplicantStatus, std::vector<uint8_t>> StaNetwork::getWepKeyInternal(
 std::pair<SupplicantStatus, uint32_t> StaNetwork::getWepTxKeyIdxInternal()
 {
 	struct wpa_ssid *wpa_ssid = retrieveNetworkPtr();
-	return {{SupplicantStatusCode::SUCCESS, ""}, wpa_ssid->wep_tx_keyidx};
+	return {{SupplicantStatusCode::SUCCESS, ""}, static_cast<uint32_t>(wpa_ssid->wep_tx_keyidx)};
 }
 
 std::pair<SupplicantStatus, bool> StaNetwork::getRequirePmfInternal()
